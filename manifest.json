@@ -1,0 +1,10 @@
+{
+  "id": "smart-gantt",
+  "name": "Smart Gantt Custom",
+  "version": "0.2.3-custom.43",
+  "minAppVersion": "1.8.7",
+  "description": "Interactive Gantt timeline for Markdown tasks with Kanban date compatibility, saved .gantt timeline files, per-file scope/zoom/lanes/display/bar-color settings, native folder suggestions, clickable Markdown, collapsible source-note/heading/priority lanes, safe drag-to-move between H2/H3 heading lanes, rendered-CSS tag bar colors, checked-task bar markers, task locating, smooth drag auto-scroll, adaptive range buffering, and date-anchored viewport preservation.",
+  "author": "Nhan Nguyen / custom fork",
+  "authorUrl": "https://github.com/nhannht",
+  "isDesktopOnly": false
+}

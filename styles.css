@@ -1,0 +1,817 @@
+.smart-gantt-custom-root {
+  padding: 0 !important;
+  padding-bottom: 0 !important;
+  --sgc-border: var(--background-modifier-border, rgba(127,127,127,.22));
+  --sgc-panel: color-mix(in srgb, var(--background-primary) 94%, var(--text-normal) 6%);
+  --sgc-muted: var(--text-muted);
+  --sgc-row: rgba(127,127,127,.045);
+  --sgc-weekend: rgba(127,127,127,.055);
+  --sgc-future: var(--interactive-accent);
+  --sgc-active: var(--color-blue, #4b8fea);
+  --sgc-overdue: var(--color-red, #d65c5c);
+  --sgc-done: var(--color-green, #58a66d);
+  --sgc-bar-text: var(--text-normal);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
+  background: var(--background-primary);
+  color: var(--text-normal);
+}
+
+.smart-gantt-custom-root .sgc-toolbar {
+  flex: 0 0 auto;
+  min-height: 30px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 9px;
+  border-bottom: 0 !important;
+  background: color-mix(in srgb, var(--background-primary) 90%, transparent);
+  backdrop-filter: blur(10px);
+  z-index: 40;
+}
+
+.smart-gantt-custom-root .sgc-button,
+.smart-gantt-custom-root .sgc-icon-button {
+  appearance: none;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  height: 30px;
+  min-width: 30px;
+  padding: 0 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  color: var(--text-muted);
+  box-shadow: none;
+  cursor: pointer;
+}
+.smart-gantt-custom-root .sgc-button:hover,
+.smart-gantt-custom-root .sgc-icon-button:hover { background: var(--background-modifier-hover); color: var(--text-normal); }
+.smart-gantt-custom-root .sgc-button.is-active,
+.smart-gantt-custom-root .sgc-icon-button.is-active {
+  background: var(--interactive-accent);
+  color: var(--text-on-accent);
+  border-color: color-mix(in srgb, var(--interactive-accent) 75%, white 25%);
+}
+.smart-gantt-custom-root .sgc-icon-button svg { width: 16px; height: 16px; }
+.smart-gantt-custom-root .sgc-scope-control {
+  margin-left: 5px;
+  border-left: 1px solid var(--sgc-border);
+  padding-left: 9px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+.smart-gantt-custom-root .sgc-scope-select,
+.smart-gantt-custom-root .sgc-folder-input {
+  height: 28px;
+  min-height: 28px;
+  font-size: 11px;
+}
+.smart-gantt-custom-root .sgc-scope-select {
+  width: auto;
+  max-width: 108px;
+}
+.smart-gantt-custom-root .sgc-folder-input {
+  width: 145px;
+  min-width: 80px;
+}
+.smart-gantt-custom-root .sgc-folder-input.is-hidden { display: none; }
+.smart-gantt-custom-root .sgc-toolbar-spacer { flex: 1; }
+
+.smart-gantt-custom-root .sgc-chart-host {
+  flex: 1 1 auto;
+  min-height: 0;
+  position: relative;
+  overflow: hidden;
+}
+.smart-gantt-custom-root .sgc-controls-toggle-slot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 35;
+  width: 44px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  background: var(--background-primary);
+  border: 0;
+  pointer-events: none;
+}
+.smart-gantt-custom-root .sgc-controls-toggle {
+  position: relative;
+  width: 31px;
+  height: 31px;
+  min-width: 31px;
+  min-height: 31px;
+  margin: 0;
+  padding: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: var(--background-primary) !important;
+  color: var(--text-muted);
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  opacity: 1 !important;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: background-color .12s ease, color .12s ease;
+}
+.smart-gantt-custom-root .sgc-controls-toggle:hover {
+  background: var(--background-modifier-hover) !important;
+  color: var(--text-normal);
+  opacity: 1 !important;
+}
+.smart-gantt-custom-root .sgc-controls-toggle.is-open {
+  background: var(--background-primary) !important;
+  color: var(--text-normal);
+  opacity: 1 !important;
+}
+.smart-gantt-custom-root .sgc-controls-toggle.is-open:hover {
+  background: var(--background-modifier-hover) !important;
+}
+.smart-gantt-custom-root .sgc-controls-toggle:active {
+  background: var(--background-modifier-hover) !important;
+  color: var(--text-normal);
+  opacity: 1 !important;
+}
+.smart-gantt-custom-root .sgc-controls-toggle:focus-visible {
+  outline: 2px solid var(--interactive-accent);
+  outline-offset: 1px;
+}
+.smart-gantt-custom-root .sgc-controls-toggle svg {
+  width: 19px;
+  height: 19px;
+  stroke-width: 1.9;
+}
+.smart-gantt-custom-root .sgc-chart-host > .sgc-empty {
+  position: absolute;
+  inset: 0;
+}
+.smart-gantt-custom-root .sgc-scroll {
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+}
+.smart-gantt-custom-root .sgc-canvas {
+  position: relative;
+  min-width: 100%;
+  background: var(--background-primary);
+}
+.smart-gantt-custom-root .sgc-axis {
+  position: sticky;
+  top: 0;
+  z-index: 22;
+  border-bottom: 1px solid var(--sgc-border);
+  background: color-mix(in srgb, var(--background-primary) 95%, transparent);
+  backdrop-filter: blur(8px);
+  overflow: hidden;
+}
+.smart-gantt-custom-root .sgc-month-label {
+  position: absolute;
+  top: 5px;
+  height: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-normal);
+  white-space: nowrap;
+}
+.smart-gantt-custom-root .sgc-axis-tick {
+  position: absolute;
+  top: 25px;
+  height: 27px;
+  width: 1px;
+  border-left: 1px solid var(--sgc-border);
+}
+.smart-gantt-custom-root .sgc-axis-tick-label {
+  position: absolute;
+  left: 4px;
+  top: 6px;
+  font-size: 10px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+.smart-gantt-custom-root .sgc-row {
+  position: absolute;
+  border-bottom: 1px solid color-mix(in srgb, var(--sgc-border) 70%, transparent);
+  background: transparent;
+}
+.smart-gantt-custom-root .sgc-row.is-alt { background: var(--sgc-row); }
+.smart-gantt-custom-root .sgc-weekend {
+  position: absolute;
+  z-index: 0;
+  background: var(--sgc-weekend);
+  pointer-events: none;
+}
+.smart-gantt-custom-root .sgc-today-line {
+  position: absolute;
+  width: 1px;
+  z-index: 5;
+  background: var(--color-red, #d65c5c);
+  opacity: .78;
+  pointer-events: none;
+}
+.smart-gantt-custom-root .sgc-today-line::before {
+  content: '';
+  position: absolute;
+  top: -3px;
+  left: -3px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: inherit;
+}
+.smart-gantt-custom-root .sgc-name-cell {
+  position: sticky;
+  left: 0;
+  z-index: 12;
+  height: 100%;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding: 0 9px;
+  border-right: 1px solid var(--sgc-border);
+  background: color-mix(in srgb, var(--background-primary) 80%, transparent);
+  backdrop-filter: blur(4px);
+  font-size: 12px;
+}
+
+.smart-gantt-custom-root .sgc-bar {
+  position: absolute;
+  top: 6px;
+  height: 26px;
+  min-width: 6px;
+  border-radius: 7px;
+  z-index: 8;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+  box-sizing: border-box;
+  border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+  box-shadow: 0 1px 4px rgba(0,0,0,.16);
+  transition: filter .12s ease, box-shadow .12s ease;
+  overflow: visible;
+}
+.smart-gantt-custom-root .sgc-bar:hover { filter: brightness(1.05); box-shadow: 0 2px 7px rgba(0,0,0,.22); z-index: 15; }
+.smart-gantt-custom-root .sgc-bar.is-dragging { cursor: grabbing; z-index: 25; opacity: .88; transition: none; }
+.smart-gantt-custom-root .sgc-bar-future {
+  background: color-mix(in srgb, var(--sgc-future) 25%, var(--background-secondary));
+  color: var(--sgc-bar-text);
+}
+.smart-gantt-custom-root .sgc-bar-active { background: color-mix(in srgb, var(--sgc-active) 78%, var(--background-primary)); color: var(--sgc-bar-text); }
+.smart-gantt-custom-root .sgc-bar-overdue { background: color-mix(in srgb, var(--sgc-overdue) 78%, var(--background-primary)); color: var(--sgc-bar-text); }
+.smart-gantt-custom-root .sgc-bar-done { background: color-mix(in srgb, var(--sgc-done) 70%, var(--background-primary)); color: var(--sgc-bar-text); opacity: .78; }
+.smart-gantt-custom-root .sgc-bar-neutral {
+  background: color-mix(in srgb, var(--sgc-future) 25%, var(--background-secondary));
+  color: var(--sgc-bar-text);
+}
+.smart-gantt-custom-root .sgc-bar.sgc-bar-custom-color {
+  background: color-mix(in srgb, var(--sgc-bar-custom) 30%, var(--background-secondary)) !important;
+}
+.smart-gantt-custom-root .sgc-handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 7px;
+  z-index: 4;
+  cursor: ew-resize;
+  opacity: 0;
+}
+.smart-gantt-custom-root .sgc-bar:hover .sgc-handle { opacity: 1; }
+.smart-gantt-custom-root .sgc-handle-start { left: -2px; }
+.smart-gantt-custom-root .sgc-handle-end { right: -2px; }
+.smart-gantt-custom-root .sgc-handle::after {
+  content: '';
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  width: 2px;
+  left: 2px;
+  border-radius: 2px;
+  background: rgba(255,255,255,.7);
+}
+.smart-gantt-custom-root .sgc-bar-label {
+  position: absolute;
+  inset: 0 7px;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  font-size: 11px;
+  line-height: 1.2;
+  pointer-events: auto;
+}
+.smart-gantt-custom-root .sgc-bar-label-outside {
+  left: calc(100% + 6px);
+  right: auto;
+  width: var(--sgc-short-label-width, 220px);
+  max-width: var(--sgc-short-label-width, 220px);
+  color: var(--text-normal);
+  text-shadow: 0 1px var(--background-primary);
+}
+
+.smart-gantt-custom-root .sgc-inline-markdown {
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.smart-gantt-custom-root .sgc-inline-markdown > * { display: inline; margin: 0; padding: 0; }
+.smart-gantt-custom-root .sgc-inline-markdown p,
+.smart-gantt-custom-root .sgc-inline-markdown .sgc-inline-p { display: inline; margin: 0; }
+.smart-gantt-custom-root .sgc-inline-markdown h1,
+.smart-gantt-custom-root .sgc-inline-markdown h2,
+.smart-gantt-custom-root .sgc-inline-markdown h3,
+.smart-gantt-custom-root .sgc-inline-markdown h4,
+.smart-gantt-custom-root .sgc-inline-markdown h5,
+.smart-gantt-custom-root .sgc-inline-markdown h6 {
+  display: inline;
+  font: inherit;
+  margin: 0;
+  padding: 0;
+}
+/* Keep rendered Markdown under the active Obsidian theme. Only labels that
+   physically sit on a task bar remap their base foreground variables to the
+   theme's normal text color. Hover variables are left untouched, so theme/user
+   hover rules keep working normally. */
+.smart-gantt-custom-root .sgc-bar-label:not(.sgc-bar-label-outside) {
+  color: var(--sgc-bar-text);
+  --link-color: var(--sgc-bar-text);
+  --link-external-color: var(--sgc-bar-text);
+  --tag-color: var(--sgc-bar-text);
+}
+.smart-gantt-custom-root .sgc-inline-markdown code { font-size: .92em; padding: 0 2px; }
+.smart-gantt-custom-root .sgc-inline-markdown mark { border-radius: 2px; padding: 0 1px; }
+
+/* A short-bar label is intentionally wider than its parent bar.
+   This selector must outrank .sgc-inline-markdown's max-width:100%,
+   otherwise the preview width gets clamped back to the tiny bar width. */
+.smart-gantt-custom-root .sgc-bar-label.sgc-bar-label-outside {
+  left: calc(100% + 6px);
+  right: auto;
+  width: var(--sgc-short-label-width, 220px);
+  max-width: var(--sgc-short-label-width, 220px);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.smart-gantt-custom-root .sgc-empty {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 32px;
+  text-align: center;
+}
+.smart-gantt-custom-root .sgc-empty-icon { color: var(--text-faint); }
+.smart-gantt-custom-root .sgc-empty-icon svg { width: 40px; height: 40px; }
+.smart-gantt-custom-root .sgc-empty-title { font-size: 14px; font-weight: 650; }
+.smart-gantt-custom-root .sgc-empty-sub { max-width: 320px; color: var(--text-muted); font-size: 12px; line-height: 1.45; }
+
+.smart-gantt-custom-root .sgc-task-panel {
+  flex: 0 0 32%;
+  min-height: 120px;
+  max-height: 42%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  border-top: 1px solid var(--sgc-border);
+  background: var(--sgc-border);
+  overflow: hidden;
+}
+.smart-gantt-custom-root .sgc-task-column { min-width: 0; display: flex; flex-direction: column; background: var(--background-primary); }
+.smart-gantt-custom-root .sgc-task-column-title { flex: 0 0 auto; padding: 8px 10px; border-bottom: 1px solid var(--sgc-border); font-size: 11px; font-weight: 650; color: var(--text-muted); }
+.smart-gantt-custom-root .sgc-task-column-list { overflow: auto; padding: 4px 0; }
+.smart-gantt-custom-root .sgc-task-panel-row { padding: 5px 9px; font-size: 11px; border-bottom: 1px solid color-mix(in srgb, var(--sgc-border) 55%, transparent); cursor: default; }
+.smart-gantt-custom-root .sgc-task-panel-row:hover { background: var(--background-modifier-hover); }
+
+@media (max-width: 600px) {
+  .smart-gantt-custom-root .sgc-folder-input { width: 105px; }
+  .smart-gantt-custom-root .sgc-task-panel { grid-template-columns: 1fr; }
+}
+
+
+/* Smart Gantt lives as a normal workspace tab, but its generic Obsidian view
+   header (back/forward/title/actions/ellipsis) adds no useful controls here.
+   Keep the actual workspace tab strip visible so multiple Gantt views remain
+   switchable. The class is attached/removed by the ItemView lifecycle. */
+.workspace-leaf-content.sgc-hide-view-header > .view-header {
+  display: none !important;
+}
+.workspace-leaf-content.sgc-hide-view-header > .view-content {
+  height: 100%;
+}
+
+/* Per-view lane grouping. The renderer currently exposes source-note lanes,
+   but these styles are intentionally generic so later grouping strategies can
+   reuse the same layout row. */
+.smart-gantt-custom-root .sgc-group-control {
+  margin-left: 5px;
+  border-left: 1px solid var(--sgc-border);
+  padding-left: 9px;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+.smart-gantt-custom-root .sgc-group-select {
+  height: 28px;
+  min-height: 28px;
+  width: auto;
+  max-width: 142px;
+  font-size: 11px;
+}
+
+.smart-gantt-custom-root .sgc-lane-row {
+  position: absolute;
+  z-index: 10;
+  box-sizing: border-box;
+  border-top: 1px solid var(--sgc-border);
+  border-bottom: 1px solid var(--sgc-border);
+  background: color-mix(in srgb, var(--background-secondary) 82%, var(--background-primary));
+}
+.smart-gantt-custom-root .sgc-lane-title {
+  position: sticky;
+  left: 0;
+  z-index: 16;
+  height: 100%;
+  width: max-content;
+  max-width: min(420px, 70vw);
+  min-width: 0;
+  margin: 0;
+  padding: 0 10px 0 7px;
+  border: 0;
+  border-radius: 0;
+  background: color-mix(in srgb, var(--background-secondary) 94%, transparent);
+  color: var(--text-normal);
+  box-shadow: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 650;
+  line-height: 1;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.smart-gantt-custom-root .sgc-lane-title:hover {
+  background: var(--background-modifier-hover);
+}
+.smart-gantt-custom-root .sgc-lane-chevron {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  color: var(--text-muted);
+}
+.smart-gantt-custom-root .sgc-lane-chevron svg {
+  width: 13px;
+  height: 13px;
+}
+.smart-gantt-custom-root .sgc-lane-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.smart-gantt-custom-root .sgc-lane-count {
+  flex: 0 0 auto;
+  color: var(--text-faint);
+  font-weight: 500;
+  font-size: 10px;
+}
+
+@media (max-width: 760px) {
+  .smart-gantt-custom-root .sgc-group-control {
+    margin-left: 0;
+    border-left: 0;
+    padding-left: 0;
+  }
+  .smart-gantt-custom-root .sgc-group-select { max-width: 118px; }
+}
+
+
+/* Styled task tooltip. Native title tooltips cannot inherit Obsidian styling,
+   so task bars use this theme-aware floating tooltip instead. */
+.sgc-tooltip {
+  position: fixed;
+  z-index: 10000;
+  max-width: min(360px, calc(100vw - 24px));
+  padding: 8px 10px;
+  border: 1px solid var(--background-modifier-border, rgba(127,127,127,.24));
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--background-primary) 82%, transparent);
+  color: var(--text-normal);
+  box-shadow: 0 6px 20px rgba(0,0,0,.16);
+  backdrop-filter: blur(12px) saturate(1.15);
+  -webkit-backdrop-filter: blur(12px) saturate(1.15);
+  font-family: var(--font-interface);
+  font-size: 11px;
+  line-height: 1.35;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(2px);
+  transition: opacity 80ms ease, transform 80ms ease;
+}
+.sgc-tooltip.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.sgc-tooltip-source {
+  margin-bottom: 3px;
+  font-weight: 650;
+  color: var(--text-normal);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sgc-tooltip-dates {
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.sgc-tooltip-hint {
+  margin-top: 3px;
+  color: var(--text-faint);
+  font-size: 10px;
+}
+
+
+/* User-tuned controls toggle geometry. */
+.smart-gantt-custom-root .sgc-controls-toggle {
+  border-radius: 9px !important;
+}
+.smart-gantt-custom-root .sgc-controls-toggle-slot {
+  height: 51px !important;
+  border-right: 1px solid var(--sgc-border);
+}
+
+/* Row-local timeline jump control: only appears when hovering the left task list cell. */
+.smart-gantt-custom-root .sgc-name-content {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: visible;
+}
+.smart-gantt-custom-root .sgc-name-cell {
+  position: sticky;
+  padding-right: 5px;
+}
+.smart-gantt-custom-root .sgc-jump-to-task {
+  flex: 0 0 auto;
+  width: 26px;
+  height: 26px;
+  min-width: 26px;
+  min-height: 26px;
+  margin-left: 4px;
+  padding: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0 !important;
+  border-radius: 6px;
+  background: var(--background-primary) !important;
+  color: var(--text-muted);
+  box-shadow: none !important;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(2px);
+  transition: opacity .12s ease, transform .12s ease, background-color .12s ease, color .12s ease;
+}
+.smart-gantt-custom-root .sgc-name-cell:hover .sgc-jump-to-task,
+.smart-gantt-custom-root .sgc-jump-to-task:focus-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(0);
+}
+.smart-gantt-custom-root .sgc-jump-to-task:hover {
+  background: var(--background-modifier-hover) !important;
+  color: var(--text-normal);
+}
+.smart-gantt-custom-root .sgc-jump-to-task svg {
+  width: 16px;
+  height: 16px;
+  stroke-width: 1.9;
+}
+
+.smart-gantt-custom-root .sgc-config-warning {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--background-modifier-border);
+  background: var(--background-modifier-error-rgb, var(--background-secondary));
+  color: var(--text-warning, var(--text-normal));
+  font-size: var(--font-ui-small);
+}
+
+/* Custom toolbar pickers: replace platform <select> popups with a stable,
+   theme-aware menu that matches the Gantt tooltip treatment. */
+.smart-gantt-custom-root .sgc-picker {
+  appearance: none;
+  -webkit-appearance: none;
+  height: 28px;
+  min-height: 28px;
+  min-width: 0;
+  margin: 0;
+  padding: 0 7px 0 9px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid var(--background-modifier-border, rgba(127,127,127,.24));
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--background-primary) 92%, var(--text-normal) 8%);
+  color: var(--text-normal);
+  box-shadow: none;
+  font-family: var(--font-interface);
+  font-size: 11px;
+  line-height: 1;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 90ms ease, border-color 90ms ease, box-shadow 90ms ease;
+}
+.smart-gantt-custom-root .sgc-picker:hover,
+.smart-gantt-custom-root .sgc-picker.is-open {
+  background: var(--background-modifier-hover);
+  border-color: var(--background-modifier-border-hover, var(--background-modifier-border));
+}
+.smart-gantt-custom-root .sgc-picker:focus-visible {
+  outline: 2px solid var(--interactive-accent);
+  outline-offset: 1px;
+}
+.smart-gantt-custom-root .sgc-picker-label {
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.smart-gantt-custom-root .sgc-picker-chevron {
+  flex: 0 0 auto;
+  width: 13px;
+  height: 13px;
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 100ms ease;
+}
+.smart-gantt-custom-root .sgc-picker-chevron svg { width: 13px; height: 13px; }
+.smart-gantt-custom-root .sgc-picker.is-open .sgc-picker-chevron { transform: rotate(180deg); }
+.smart-gantt-custom-root .sgc-scope-picker { width: 108px; }
+.smart-gantt-custom-root .sgc-group-picker { width: 220px; max-width: min(220px, 28vw); }
+.smart-gantt-custom-root .sgc-color-picker { width: 104px; }
+
+.sgc-picker-popup {
+  position: fixed;
+  z-index: 10020;
+  box-sizing: border-box;
+  padding: 5px;
+  overflow: hidden;
+  border: 1px solid var(--background-modifier-border, rgba(127,127,127,.24));
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--background-primary) 84%, transparent);
+  color: var(--text-normal);
+  box-shadow: 0 8px 28px rgba(0,0,0,.20);
+  backdrop-filter: blur(12px) saturate(1.15);
+  -webkit-backdrop-filter: blur(12px) saturate(1.15);
+  font-family: var(--font-interface);
+  font-size: var(--font-ui-small, 13px);
+}
+.sgc-picker-option {
+  appearance: none;
+  width: 100%;
+  min-height: 30px;
+  margin: 0;
+  padding: 5px 8px 5px 9px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  border: 0 !important;
+  border-radius: 6px;
+  background: transparent !important;
+  color: var(--text-normal) !important;
+  box-shadow: none !important;
+  font: inherit;
+  line-height: 1.25;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.sgc-picker-option:hover,
+.sgc-picker-option:focus-visible {
+  background: var(--background-modifier-hover) !important;
+  color: var(--text-normal) !important;
+  outline: none;
+}
+.sgc-picker-option.is-selected {
+  background: color-mix(in srgb, var(--interactive-accent) 18%, transparent) !important;
+  color: var(--text-normal) !important;
+}
+.sgc-picker-option.is-selected:hover {
+  background: color-mix(in srgb, var(--interactive-accent) 25%, var(--background-modifier-hover)) !important;
+}
+.sgc-picker-check {
+  flex: 0 0 auto;
+  display: inline-flex;
+  width: 15px;
+  height: 15px;
+  color: var(--interactive-accent);
+}
+.sgc-picker-check svg { width: 15px; height: 15px; }
+
+/* v36 — compact labeled grouping/color controls. */
+.smart-gantt-custom-root .sgc-group-control,
+.smart-gantt-custom-root .sgc-color-control {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+.smart-gantt-custom-root .sgc-control-label {
+  flex: 0 0 auto;
+  color: var(--text-faint);
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  user-select: none;
+}
+.smart-gantt-custom-root .sgc-group-picker {
+  width: 188px;
+  max-width: min(188px, 24vw);
+}
+.smart-gantt-custom-root .sgc-color-picker {
+  width: 124px;
+  max-width: min(124px, 18vw);
+}
+
+/* v36 — heading-lane reordering is intentionally enabled only from the
+   left task-name cell while an H2/H3 grouping strategy is active. */
+.smart-gantt-custom-root .sgc-name-cell.sgc-heading-drag-source-enabled {
+  cursor: grab;
+}
+.smart-gantt-custom-root .sgc-name-cell.sgc-heading-drag-source-enabled:active {
+  cursor: grabbing;
+}
+.smart-gantt-custom-root .sgc-name-cell.is-heading-drag-source {
+  opacity: .58;
+}
+.smart-gantt-custom-root .sgc-lane-title.is-heading-drop-target {
+  background: color-mix(in srgb, var(--interactive-accent) 20%, var(--background-secondary)) !important;
+  box-shadow: inset 3px 0 0 var(--interactive-accent) !important;
+}
+
+/* v36 — checked tasks keep a small independent state marker in every bar
+   color mode. It floats just above the label origin and follows short labels
+   when they jump outside the bar. */
+.smart-gantt-custom-root .sgc-done-badge {
+  position: absolute;
+  z-index: 9;
+  left: 1px;
+  top: -7px;
+  width: 17px;
+  height: 17px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  border: 2px solid var(--background-primary);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-green, #58a66d) 78%, var(--background-primary));
+  color: var(--text-on-accent);
+  box-shadow: 0 2px 5px rgba(0,0,0,.22);
+  transform: rotate(-9deg);
+  pointer-events: none;
+}
+.smart-gantt-custom-root .sgc-done-badge svg {
+  width: 10px;
+  height: 10px;
+  stroke-width: 3;
+}
+.smart-gantt-custom-root .sgc-bar.sgc-label-outside .sgc-done-badge {
+  left: calc(100% + 1px);
+  top: -5px;
+}
+
+@media (max-width: 760px) {
+  .smart-gantt-custom-root .sgc-group-picker { max-width: 150px; }
+  .smart-gantt-custom-root .sgc-color-picker { max-width: 108px; }
+}

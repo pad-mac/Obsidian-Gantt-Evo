@@ -1,0 +1,13 @@
+{
+  "name": "smart-gantt-custom",
+  "private": true,
+  "version": "0.2.3-custom.43",
+  "description": "Editable source repository for the Smart Gantt Custom Obsidian plugin",
+  "scripts": {
+    "check": "node scripts/check.mjs",
+    "build": "node scripts/build.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
