@@ -1,0 +1,57 @@
+name: Release plugin
+
+# "Version tick" release: whenever manifest.json carries a version that has no
+# matching tag yet, build and publish a GitHub release for it. Bump the version
+# in manifest.json + package.json to cut the next release.
+on:
+  push:
+    branches: [main, 'claude/**']
+    paths: [manifest.json, package.json, .github/workflows/release.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Read version
+        id: v
+        run: echo "version=$(node -p "require('./manifest.json').version")" >> "$GITHUB_OUTPUT"
+
+      - name: Skip if already released
+        id: exists
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "${{ steps.v.outputs.version }}" >/dev/null 2>&1; then
+            echo "Release ${{ steps.v.outputs.version }} already exists, nothing to do."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Check and build
+        if: steps.exists.outputs.skip != 'true'
+        run: |
+          npm run build
+          mkdir -p pkg/smart-gantt
+          cp dist/main.js dist/manifest.json dist/styles.css pkg/smart-gantt/
+          (cd pkg && zip -r "../smart-gantt-${{ steps.v.outputs.version }}.zip" smart-gantt)
+
+      - name: Publish release
+        if: steps.exists.outputs.skip != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          v="${{ steps.v.outputs.version }}"
+          gh release create "$v" \
+            --target "${{ github.sha }}" \
+            --title "Smart Gantt Custom $v" \
+            --notes "Install: copy \`main.js\`, \`manifest.json\`, \`styles.css\` into \`<vault>/.obsidian/plugins/smart-gantt/\` (or unzip the attached zip into \`.obsidian/plugins/\`), then reload the plugin. Also installable via BRAT." \
+            dist/main.js dist/manifest.json dist/styles.css "smart-gantt-$v.zip"
